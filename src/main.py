@@ -20,13 +20,13 @@ CLOCK = pygame.time.Clock()
 SCREEN = pygame.display.set_mode((WIDTH, HEIGHT), pygame.SCALED)
 BG_COLORS = [(60, 163, 112), (150, 66, 83)] # map, shop
 
-pygame.display.set_caption("Apothecary Shop Sim")
+pygame.display.set_caption("Brew Berry")
 
 # initialize sprites
 player = Player("assets/player.png", SCREEN)
 shop = ShopSprite("assets/shop.png")
 background = Background()
-start_screen = StartScreen()
+start_screen = StartScreen(SCREEN)
 shop_window = ShopWindow("assets/shop_screen.png", SCREEN)
 customer_handler = CustomerHandler()
 
@@ -95,7 +95,8 @@ while run:
 
     # before the game starts display the shop screen
     if player.shop_input_active:
-        start_screen.draw(SCREEN, player)
+        start_screen.draw(SCREEN, player, current_time)
+        start_screen.load_button.handle_event(event, player, background, shop, shop_window, inventory, all_items, start_screen.load_button)
 
     else:
 

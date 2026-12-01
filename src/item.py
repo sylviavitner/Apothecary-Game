@@ -268,11 +268,11 @@ class ItemStand(Item):
                     price_text.set_alpha(127)
 
                 text_x = self.rect.x
-                text_y = self.rect.y - (self.size * self.scale + 25)
+                text_y = self.rect.y - (self.size * self.scale + 50)
                 if self.prompt_active:
                     screen.blit(market_price_text, (text_x, text_y))
-                screen.blit(price_text, (text_x, text_y + 25))
-                screen.blit(quantity_text, (text_x, text_y + 50))
+                screen.blit(price_text, (text_x, text_y + 50))
+                screen.blit(quantity_text, (text_x, text_y + 75))
 
 # cauldron
 class Cauldron(Item):

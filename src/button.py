@@ -3,8 +3,8 @@ from sprite import Sprite
 from item import ItemStand, EmptyFlask, Cauldron
 
 class Button(Sprite):
-    def __init__(self, img, x_pos=200, y_pos=600, type="exit", frame=0, scale=2):
-        super().__init__(img, size=64, num_frames=4, x_pos=x_pos, y_pos=y_pos, scale=scale, frame=frame)
+    def __init__(self, img, x_pos=200, y_pos=600, type="exit", frame=0, scale=2, num_frames=4):
+        super().__init__(img, size=64, num_frames=num_frames, x_pos=x_pos, y_pos=y_pos, scale=scale, frame=frame)
         self.images = pygame.image.load(img).convert_alpha()
         self.type = type
         self.name = "button"
@@ -51,6 +51,8 @@ class Button(Sprite):
                        if player.coins >= cauldron.market_price:
                             all_items.add(cauldron.add_to_inventory(inventory))
                             player.coins -= cauldron.market_price
+                    case "load":
+                        print("Game loaded") # todo: finish loading
 
 
 
