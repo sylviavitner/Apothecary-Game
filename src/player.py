@@ -294,13 +294,13 @@ class Player(pygame.sprite.Sprite):
         elif event.key == pygame.K_x: # X will remove items and item stands and add to inventory
             for s in all_items:
                 if s.for_sale or s.inside_cauldron:
-                    pass
+                    continue
                 elif s.name in self.obtainable_items and s.allow_pickup:
-                    # clear item stand and return items to inventory
+                    # clear item stand first, then return items to inventory
                     if s.name == "item_stand" and s.item:
                         self.pickup_item(s.item, inventory, all_items, amount=s.quantity)
                         s.clear()
-                    if s.name == "cauldron" and s.items:
+                    elif s.name == "cauldron" and s.items:
                         for itm in s.items:
                             self.pickup_item(itm, inventory, all_items, amount=1)
                     elif s.name == "item_stand" or s.name == "cauldron":
