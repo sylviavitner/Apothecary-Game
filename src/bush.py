@@ -33,9 +33,9 @@ class Bush(Sprite):
 
         # always add red or purple berry (0.95% and 0.05% chances)
         if n > 5:
-            berry = item.RedBerry()
+            berry = item.BloodBerry()
         else:
-            berry = item.PurpleBerry()
+            berry = item.SourBerry()
 
         inventory.add(berry)
         all_items.add(berry)

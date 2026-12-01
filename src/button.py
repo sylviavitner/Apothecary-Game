@@ -1,6 +1,7 @@
 import pygame
 from sprite import Sprite
-from item import ItemStand, EmptyFlask, Cauldron
+from cauldron import Cauldron
+from item_stand import ItemStand
 
 class Button(Sprite):
     def __init__(self, img, x_pos=200, y_pos=600, type="exit", frame=0, scale=2, num_frames=4):
@@ -41,11 +42,6 @@ class Button(Sprite):
                         if player.coins >= item_stand.market_price:
                             all_items.add(item_stand.add_to_inventory(inventory))
                             player.coins -= item_stand.market_price
-                    case "empty_flask":
-                        flask = EmptyFlask(inside_inventory=True)
-                        if player.coins >= flask.market_price:
-                            all_items.add(flask.add_to_inventory(inventory))
-                            player.coins -= flask.market_price
                     case "cauldron":
                        cauldron = Cauldron(inside_inventory=True)
                        if player.coins >= cauldron.market_price:

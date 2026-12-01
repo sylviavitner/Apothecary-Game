@@ -1,5 +1,6 @@
 import pygame
-from item import ItemStand, EmptyFlask, Cauldron
+from cauldron import Cauldron
+from item_stand import ItemStand
 from button import Button
 
 class ShopWindow():
@@ -10,7 +11,7 @@ class ShopWindow():
         self.image = pygame.transform.scale(image, (self.size * self.scale, self.size * self.scale))
         self.rect = self.image.get_rect()
         self.rect.center = screen.get_rect().center
-        self.rect.y = self.rect.y + 50
+        self.rect.y += 50
         self.show = False
         self.items = self.get_items()
         self.buttons = self.get_buttons()
@@ -20,7 +21,7 @@ class ShopWindow():
         size, scale = ts.size, ts.scale
         ts.kill()
         item_stand = ItemStand(x=(self.rect.centerx - (size*scale)) - 200, y=self.rect.y + 50)
-        cauldron = Cauldron(x=(self.rect.centerx - (size*scale)), y=item_stand.rect.y)
+        cauldron = Cauldron(x=(self.rect.centerx - (size*scale)), y=self.rect.y + 50)
         return pygame.sprite.Group(item_stand, cauldron)
 
     def get_buttons(self):

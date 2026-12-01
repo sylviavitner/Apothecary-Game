@@ -18,7 +18,7 @@ class TextHandler():
             if not sprite.name == "item_stand" or not sprite.item:
                 self.interactions_text.add("Press [E] to place item")
             self.interactions_text.add("Press [X] to pick up")
-
+            
     def clear_text(self):
         self.interactions_text = set()
 
