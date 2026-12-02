@@ -26,6 +26,8 @@ class Inventory():
             self.slots.append(ItemSlot(slot_img, scale=self.scale))
 
     def add(self, item, amount=1):
+        amount = int(amount)
+
         # adding to preexisting item stack
         for slot in self.slots:
             if slot.item != None and slot.item.name == item.name:

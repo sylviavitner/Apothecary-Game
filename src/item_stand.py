@@ -34,7 +34,7 @@ class ItemStand(Item):
             elif self.quantity_input_active:
                 self.quantity = self.quantity[:-1]
 
-        elif event.key == pygame.K_RETURN:
+        elif event.key == pygame.K_RETURN or event.key == pygame.K_x:
             # get price input
             if self.price_input_active:
                 self.price_input_active = False
