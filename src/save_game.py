@@ -19,7 +19,12 @@ def get_inventory_dict(inventory):
 def get_sprite_dict(sprites):
     d = {}
     for sprite in sprites:
-        d[sprite.name] = (sprite.rect.x, sprite.rect.y)
+        if sprite.name == "cauldron" and sprite.items:
+            d[sprite.name] = [[sprite.rect.x, sprite.rect.y], [s.name for s in sprite.items]]
+        elif sprite.name == "item_stand" and sprite.item:
+            d[sprite.name] = [[sprite.rect.x, sprite.rect.y], sprite.item.name, sprite.quantity, sprite.price_per_unit]
+        else:
+            d[sprite.name] = (sprite.rect.x, sprite.rect.y)
     return d
 
 def save_game(player, inventory, shop_sprites, map_sprites, all_items):
@@ -53,11 +58,11 @@ def create_item(item_name, inside_inventory=False):
     item = None
 
     match item_name:
-        case "blood_berry":
+        case "red_berry":
             item = BloodBerry()
         case "seed":
             item = Seed()
-        case "sour_berry":
+        case "purple_berry":
             item = SourBerry()
         case "item_stand":
             item = ItemStand()
@@ -89,13 +94,43 @@ def fill_inventory(file_dict, inventory):
 def fill_sprites(file_dict, sprites_dict, sprites, all_items):
     for s in file_dict[sprites_dict]:
         if s and s in ITEMS: # dont move non item sprites
-
-            # account for item stands and cauldrons with items**
-
-            x, y = file_dict[sprites_dict][s]
             sprite = create_item(s)
-            sprite.rect.x = x
-            sprite.rect.y = y
+            if s == "cauldron" and len(file_dict[sprites_dict][s]) > 1:
+                x, y = file_dict[sprites_dict][s][0]
+                sprite.rect.x = int(x)
+                sprite.rect.y = int(y)
+                # add each item of the cauldron back
+                for item_name in file_dict[sprites_dict][s][1]:
+                    item = create_item(item_name)
+                    item.allow_pickup = False
+                    item.allow_click_to_move = False
+                    item.inside_inventory = False
+                    item.inside_cauldron = True
+                    to_add = sprite.add_item(item)
+                    sprites.add(to_add)
+                    all_items.add(to_add)
+                    sprite.item_counts[item_name] += 1
+
+            # add item, amount, and price back to stands
+            elif s == "item_stand" and len(file_dict[sprites_dict][s]) > 1:
+                x, y = file_dict[sprites_dict][s][0]
+                sprite.rect.x = int(x)
+                sprite.rect.y = int(y)
+                item_name = file_dict[sprites_dict][s][1]
+                amount = int(file_dict[sprites_dict][s][2])
+                ppu = int(file_dict[sprites_dict][s][3])
+                item = create_item(item_name)
+                to_add = sprite.add_item(item)
+                sprites.add(to_add)
+                all_items.add(to_add)
+                sprite.quantity = amount
+                sprite.price_per_unit = int(ppu)
+
+            else:
+                x, y = file_dict[sprites_dict][s]
+                sprite.rect.x = int(x)
+                sprite.rect.y = int(y)
+                
             sprites.add(sprite)
             all_items.add(sprite)
 
