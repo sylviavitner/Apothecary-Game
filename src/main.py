@@ -9,6 +9,7 @@ from inventory import Inventory
 from shop_window import ShopWindow
 from customer import CustomerHandler
 from text_handler import TextHandler
+import save_game
 
 pygame.init()
 
@@ -64,12 +65,19 @@ while run:
 
     # event handler
     for event in pygame.event.get():
+
+        # exit game
         if event.type == pygame.QUIT:
+            # auto save when quit
+            save_game.save_game(player, inventory, shop_sprites, map_sprites, all_items)
             run = False
+
+        # f1 to save
+        if event.type == pygame.KEYDOWN and event.key == pygame.K_F1:
+            save_game.save_game(player, inventory, shop_sprites, map_sprites, all_items)
 
         # player events
         player.handle_event(event, background, shop, map_sprites, shop_sprites, inventory, all_items)
-
     
         # shop button events
         for button in shop_buttons:
@@ -96,7 +104,7 @@ while run:
     # before the game starts display the shop screen
     if player.shop_input_active:
         start_screen.draw(SCREEN, player, current_time)
-        start_screen.load_button.handle_event(event, player, background, shop, shop_window, inventory, all_items, start_screen.load_button)
+        start_screen.load_button.handle_event(event, player, background, shop, shop_window, inventory, all_items, pygame.sprite.Group(start_screen.load_button))
 
     else:
 

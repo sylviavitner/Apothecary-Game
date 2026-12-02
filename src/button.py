@@ -2,6 +2,7 @@ import pygame
 from sprite import Sprite
 from cauldron import Cauldron
 from item_stand import ItemStand
+import save_game
 
 class Button(Sprite):
     def __init__(self, img, x_pos=200, y_pos=600, type="exit", frame=0, scale=2, num_frames=4):
@@ -48,7 +49,10 @@ class Button(Sprite):
                             all_items.add(cauldron.add_to_inventory(inventory))
                             player.coins -= cauldron.market_price
                     case "load":
-                        print("Game loaded") # todo: finish loading
+                        print("load pressed")
+                        lf = save_game.load_game()
+                        player = save_game.reinit_sprites(lf, player)
+                        player.shop_input_active == False
 
 
 

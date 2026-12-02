@@ -18,6 +18,7 @@ class StartScreen():
         self.load_button = Button(img="assets/load.png", x_pos=self.rect.x, 
                                   y_pos=self.rect.y + self.offset * 2, 
                                   type="load", scale=4, num_frames=1)
+        self.load_button.show = True
         self.load_button.rect = self.load_button.image.get_rect(center=(screen.get_rect().centerx, 
                                                                self.load_button.rect.y))
         
