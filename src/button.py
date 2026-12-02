@@ -12,7 +12,7 @@ class Button(Sprite):
         self.name = "button"
         self.show = False
 
-    def handle_event(self, event, player, background, shop, shop_screen, inventory, all_items, buttons):
+    def handle_event(self, event, player, background, shop, shop_screen, inventory, all_items, buttons, start_screen, shop_sprites, map_sprites):
         if event.type != pygame.MOUSEBUTTONDOWN:
             return
         elif event.button == 1: # left mouse click
@@ -49,13 +49,13 @@ class Button(Sprite):
                             all_items.add(cauldron.add_to_inventory(inventory))
                             player.coins -= cauldron.market_price
                     case "load":
+                        # load game and set all variables
                         print("load pressed")
                         lf = save_game.load_game()
-                        player = save_game.reinit_sprites(lf, player)
-                        player.shop_input_active == False
-
-
-
+                        player, start_screen, inventory, shop_sprites, map_sprites, all_items = save_game.set_sprites(lf, player, start_screen, inventory, shop_sprites, map_sprites, all_items)
+                        player.shop_input_active = False
+                        start_screen.name_submitted = True
+                        shop.shop_name = player.shop_name
 
 
 

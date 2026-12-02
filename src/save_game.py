@@ -1,7 +1,11 @@
 import json
 import os
+from item import BloodBerry, Seed, SourBerry, BloodPotion, HealingPotion, PoisonPotion
+from item_stand import ItemStand
+from cauldron import Cauldron
 
 FILENAME = "save.json"
+ITEMS = ["blood_berry", "seed", "sour_berry", "item_stand", "cauldron", "blood_potion", "healing_potion", "poison_potion"]
 
 def get_inventory_dict(inventory):
     d = {}
@@ -44,22 +48,76 @@ def load_game():
     with open(FILENAME, "r") as f:
         return json.load(f)
 
-def reinit_sprites(loaded_file, player):
-    for k, v in loaded_file:
-        match k:
+def create_item(item_name, inside_inventory=False):
+   
+    item = None
+
+    match item_name:
+        case "blood_berry":
+            item = BloodBerry()
+        case "seed":
+            item = Seed()
+        case "sour_berry":
+            item = SourBerry()
+        case "item_stand":
+            item = ItemStand()
+        case "cauldron":
+            item = Cauldron()
+        case "blood_potion":
+            item = BloodPotion()
+        case "healing_potion":
+            item = HealingPotion()
+        case "poison_potion":
+            item = PoisonPotion()
+
+    if inside_inventory and item:
+        item.inside_inventory = True
+
+    return item
+
+def fill_inventory(file_dict, inventory):
+    for s in file_dict["inventory"]:
+        if s:
+            if file_dict["inventory"][s]:
+                item, amount = file_dict["inventory"][s]
+            else:
+                item, amount = None, 0
+            s = int(s)
+            inventory.slots[s].item = create_item(item, inside_inventory=True)
+            inventory.slots[s].quantity = amount
+
+def fill_sprites(file_dict, sprites_dict, sprites, all_items):
+    for s in file_dict[sprites_dict]:
+        if s and s in ITEMS: # dont move non item sprites
+
+            # account for item stands and cauldrons with items**
+
+            x, y = file_dict[sprites_dict][s]
+            sprite = create_item(s)
+            sprite.rect.x = x
+            sprite.rect.y = y
+            sprites.add(sprite)
+            all_items.add(sprite)
+
+
+def set_sprites(file_dict, player, start_screen, inventory, shop_sprites, map_sprites, all_items):
+    for key in file_dict:
+        match key:
             case "shop_name":
-                player.shop_name = v
+                player.shop_name = file_dict[key]
+                start_screen.name_submitted = True
             case "coins":
-                player.coins = v
+                player.coins = file_dict[key]
             case "inventory":
-                pass
+                inventory = fill_inventory(file_dict, inventory)
             case "shop_sprites":
-                pass
+                shop_sprites = fill_sprites(file_dict, "shop_sprites", shop_sprites, all_items)
             case "map_sprites":
-                pass
+                map_sprites = fill_sprites(file_dict, "map_sprites", map_sprites, all_items)
             case "all items":
                 pass
-    return player
+
+    return player, start_screen, inventory, shop_sprites, map_sprites, all_items
 
         # TODO: finish load
 
