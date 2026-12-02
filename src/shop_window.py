@@ -29,6 +29,7 @@ class ShopWindow():
         for i, item in enumerate(self.items):
             b = Button(img="assets/shop_window_buttons.png", x_pos=item.rect.x - (item.size // 2), y_pos=item.rect.y + (item.size*item.scale), type=item.name, frame=i, scale=2)
             buttons.add(b)
+        buttons.add(Button(img="assets/x_button.png", x_pos=self.rect.x + 10, y_pos=self.rect.y - 40, type="x", num_frames=1))
         return buttons
 
     def draw(self, screen, player):

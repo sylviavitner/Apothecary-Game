@@ -37,7 +37,7 @@ class Button(Sprite):
                     #case "edit":
                         #pass
                     case "buy":
-                        shop_screen.show = not shop_screen.show
+                        shop_screen.show = True
                     case "item_stand":
                         item_stand = ItemStand(inside_inventory=True)
                         if player.coins >= item_stand.market_price:
@@ -56,6 +56,8 @@ class Button(Sprite):
                         player.shop_input_active = False
                         start_screen.name_submitted = True
                         shop.shop_name = player.shop_name
+                    case "x":
+                        shop_screen.show = False
 
 
 

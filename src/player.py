@@ -18,7 +18,7 @@ class Player(pygame.sprite.Sprite):
         self.scale = 3
         self.speed = 5
         self.frames_list = self.get_frames()
-        self.frame_cooldown = 250
+        self.frame_cooldown = 150
         self.rect = self.frames_list[0].get_rect()
         self.map_position = screen.get_rect().center # center sprite
         self.rect.center = self.map_position

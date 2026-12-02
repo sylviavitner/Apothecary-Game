@@ -112,7 +112,7 @@ def fill_sprites(file_dict, sprites_dict, sprites, all_items):
                     sprite.item_counts[item_name] += 1
 
             # add item, amount, and price back to stands
-            elif s == "item_stand" and len(file_dict[sprites_dict][s]) > 1:
+            elif s == "item_stand" and len(file_dict[sprites_dict][s]) > 2:
                 x, y = file_dict[sprites_dict][s][0]
                 sprite.rect.x = int(x)
                 sprite.rect.y = int(y)
@@ -130,7 +130,7 @@ def fill_sprites(file_dict, sprites_dict, sprites, all_items):
                 x, y = file_dict[sprites_dict][s]
                 sprite.rect.x = int(x)
                 sprite.rect.y = int(y)
-                
+
             sprites.add(sprite)
             all_items.add(sprite)
 

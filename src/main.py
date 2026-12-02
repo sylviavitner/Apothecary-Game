@@ -165,6 +165,10 @@ while run:
         for b in shop_buttons:
             b.draw(SCREEN)
 
+        
+
+        
+
     pygame.display.flip()
 
 # exit game

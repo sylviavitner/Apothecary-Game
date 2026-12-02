@@ -32,7 +32,7 @@ class Customer(pygame.sprite.Sprite):
         self.state = 1 # 0, 1, 2 for still, entering, exiting
         self.buy_cooldown = 2000 # 2 secs until purchase
         self.phrase = None
-        self.font = pygame.font.SysFont("opensans", 20)
+        self.font = pygame.font.SysFont("opensans", 26)
 
     def get_image(self, w, h, frame, scale):
         img = pygame.Surface((w, h), pygame.SRCALPHA).convert_alpha()
