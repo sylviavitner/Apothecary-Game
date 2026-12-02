@@ -44,7 +44,7 @@ class Player(pygame.sprite.Sprite):
         self.max_name_length = 20
 
         # coins
-        self.coins = 150
+        self.coins = 50
         self.font = pygame.font.SysFont("opensans", 36)
 
 
