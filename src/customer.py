@@ -31,6 +31,8 @@ class Customer(pygame.sprite.Sprite):
         self.desired_quantity = 0
         self.state = 1 # 0, 1, 2 for still, entering, exiting
         self.buy_cooldown = 2000 # 2 secs until purchase
+        self.phrase = None
+        self.font = pygame.font.SysFont("opensans", 20)
 
     def get_image(self, w, h, frame, scale):
         img = pygame.Surface((w, h), pygame.SRCALPHA).convert_alpha()
@@ -137,23 +139,23 @@ class Customer(pygame.sprite.Sprite):
         
     
     def buy_item(self, player, shop_sprites):
-        if self.desired_quantity == 0:
-            return # no buy
         valid_item = False
         valid_quantity = False
         for s in shop_sprites:
             # check the actual item stand instance
             if s.name == "item_stand" and pygame.sprite.collide_rect(self, s):
-                if s.item:
-                    valid_item = True
+                valid_item = True if s.item else False
+                if valid_item and self.desired_quantity == 0:
+                    self.say_something(s.item, False)
                 if s.quantity >= self.desired_quantity:
                     valid_quantity = True
-
             if not valid_quantity:
                 amount = 1
 
-            if valid_item:
+
+            if valid_item and self.desired_quantity > 0:
                 # give player coins
+                self.say_something(s.item, True)
                 cost = int(s.price_per_unit) * amount
                 player.coins += cost
                 # remove from item stand
@@ -162,7 +164,6 @@ class Customer(pygame.sprite.Sprite):
                     s.item.kill()
                     s.clear()
                 return
-
 
  
     def handle_movement(self, player, current_time, shop_sprites):
@@ -207,7 +208,32 @@ class Customer(pygame.sprite.Sprite):
             self.kill()
             return
 
+    def say_something(self, item, did_buy):
+        success = ["Sweet deal!",
+                   f"{item.display_name}, just what I needed.",
+                   f"I could use a {item.display_name}.",
+                   "Great price.",
+                   "Thanks.",
+                   "Nice shop."]
+        fail = ["What a scam!",
+                "I've never seen this cost so much...",
+                "No thanks.",
+                "Not what I'm looking for.",
+                "I'm going somewhere else.",
+                "Yikes..."]
+
+        if did_buy:
+            n = randint(0, len(success) - 1)
+            self.phrase = success[n]
+        else:
+            n = randint(0, len(fail) - 1)
+            self.phrase = fail[n]
+
     def draw(self, screen):
+        if self.phrase:
+            phrase_text = self.font.render(self.phrase, True, (255, 255, 235))
+            rect = phrase_text.get_rect(center=(self.rect.centerx, self.rect.y - 30))
+            screen.blit(phrase_text, rect)
         screen.blit(self.image, (self.rect.x, self.rect.y))
 
 class CustomerHandler():
