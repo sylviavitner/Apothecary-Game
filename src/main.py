@@ -21,7 +21,7 @@ CLOCK = pygame.time.Clock()
 SCREEN = pygame.display.set_mode((WIDTH, HEIGHT), pygame.SCALED)
 BG_COLORS = [(60, 163, 112), (150, 66, 83)] # map, shop
 
-pygame.display.set_caption("Brew Berry")
+pygame.display.set_caption("Apothecary Simulator")
 
 # initialize sprites
 player = Player("assets/player.png", SCREEN)

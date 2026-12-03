@@ -53,6 +53,8 @@ class Inventory():
                 
     def remove(self, item, amount=1):
         item_slot = self.slots[item.slot_index]
+        print(item_slot.item.name)
+        print(item_slot.quantity)
         if not item_slot.item or amount > item_slot.quantity:
             return
         # reduce quantity by amount and reset slot if quantity = 0

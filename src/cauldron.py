@@ -26,7 +26,6 @@ class Cauldron(Item):
         for p in potions:
             recipes[p.name] = p.recipe
             p.kill()
-        print(recipes)
         return recipes
 
     #def count_sprite_collisions(self, sprites):

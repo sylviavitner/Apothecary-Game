@@ -11,7 +11,7 @@ class StartScreen():
         self.rect = self.text.get_rect(center=screen.get_rect().center)
         self.rect.y -= self.offset
 
-        self.or_text = self.font.render("OR", True, (255, 255, 235))
+        self.or_text = self.font.render("or", True, (255, 255, 235))
         self.or_rect = self.or_text.get_rect(center=screen.get_rect().center)
         self.or_rect.y -= self.offset // 4
 
