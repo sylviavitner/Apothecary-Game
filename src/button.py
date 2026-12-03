@@ -12,7 +12,7 @@ class Button(Sprite):
         self.name = "button"
         self.show = False
 
-    def handle_event(self, event, player, background, shop, shop_screen, inventory, all_items, buttons, start_screen, shop_sprites, map_sprites):
+    def handle_event(self, event, player, background, shop, shop_screen, inventory, all_items, buttons, start_screen, shop_sprites, map_sprites, bushes):
         if event.type != pygame.MOUSEBUTTONDOWN:
             return
         elif event.button == 1: # left mouse click
@@ -52,7 +52,7 @@ class Button(Sprite):
                         # load game and set all variables
                         print("load pressed")
                         lf = save_game.load_game()
-                        player, start_screen, inventory, shop_sprites, map_sprites, all_items = save_game.set_sprites(lf, player, start_screen, inventory, shop_sprites, map_sprites, all_items)
+                        player, start_screen, inventory, shop_sprites, map_sprites, all_items, bushes = save_game.set_sprites(lf, player, start_screen, inventory, shop_sprites, map_sprites, all_items, bushes)
                         player.shop_input_active = False
                         start_screen.name_submitted = True
                         shop.shop_name = player.shop_name

@@ -69,7 +69,7 @@ while run:
         # exit game
         if event.type == pygame.QUIT:
             # auto save when quit
-            save_game.save_game(player, inventory, shop_sprites, map_sprites, all_items)
+            save_game.save_game(player, inventory, shop_sprites, map_sprites, all_items, bushes)
             run = False
 
         # f1 to save
@@ -81,10 +81,10 @@ while run:
     
         # shop button events
         for button in shop_buttons:
-            button.handle_event(event, player, background, shop, shop_window, inventory, all_items, shop_buttons, start_screen, shop_sprites, map_sprites)
+            button.handle_event(event, player, background, shop, shop_window, inventory, all_items, shop_buttons, start_screen, shop_sprites, map_sprites, bushes)
         # shop window buttons (buying window inside shop)
         for button in shop_window.buttons:
-            button.handle_event(event, player, background, shop, shop_window, inventory, all_items, shop_buttons, start_screen, shop_sprites, map_sprites)
+            button.handle_event(event, player, background, shop, shop_window, inventory, all_items, shop_buttons, start_screen, shop_sprites, map_sprites, bushes)
         # update items and item positions
         if all_items:
             for item in all_items:
@@ -104,7 +104,7 @@ while run:
     # before the game starts display the shop screen
     if player.shop_input_active:
         start_screen.draw(SCREEN, player, current_time)
-        start_screen.load_button.handle_event(event, player, background, shop, shop_window, inventory, all_items, pygame.sprite.Group(start_screen.load_button), start_screen, shop_sprites, map_sprites)
+        start_screen.load_button.handle_event(event, player, background, shop, shop_window, inventory, all_items, pygame.sprite.Group(start_screen.load_button), start_screen, shop_sprites, map_sprites, bushes)
 
     else:
 
@@ -166,9 +166,6 @@ while run:
             b.draw(SCREEN)
 
         
-
-        
-
     pygame.display.flip()
 
 # exit game

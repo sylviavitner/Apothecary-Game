@@ -4,7 +4,7 @@ from sprite import Sprite
 import item as item
 
 class Bush(Sprite):
-    def __init__(self, img, x_pos=400, y_pos=600):
+    def __init__(self, img="assets/bush.png", x_pos=400, y_pos=600):
         # now inherits from Sprite class
         super().__init__(img, size=32, num_frames=4, x_pos=x_pos, y_pos=y_pos, scale=5, frame=2)
         self.name = "bush"
