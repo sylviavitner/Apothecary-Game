@@ -60,6 +60,7 @@ class Cauldron(Item):
 
                 for itm in to_remove:
                     self.remove_item(itm, to_remove[item])
+                    self.item_counts[item] -= 1
                 
                 sprites.add(potion)
                 all_items.add(potion)
@@ -88,4 +89,4 @@ class Cauldron(Item):
                 return
 
     def make_copy(self):
-        return Cauldron(inside_inventory=self.inside_inventory)
+        return Cauldron(x=self.rect.x, y=self.rect.y, inside_inventory=self.inside_inventory)

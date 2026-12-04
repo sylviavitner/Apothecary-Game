@@ -3,7 +3,7 @@ from sprite import Sprite
 
 class Item(Sprite):
     def __init__(self, img, name, x=0, y=0, stack_size=100, inside_inventory=True, size=32, num_frames=2):
-        super().__init__(img, size, num_frames=num_frames, x_pos=x, y_pos=x, scale=3)
+        super().__init__(img, size, num_frames=num_frames, x_pos=x, y_pos=y, scale=3)
         self.name = name # red_berry, seed, purple_berry, item_stand, flask, cauldron
         self.stack_size = stack_size
         self.inside_inventory = inside_inventory
